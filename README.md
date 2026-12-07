@@ -59,6 +59,15 @@ Example response:
 Reviews that have no `text` field, or whose `text` is not a string, are skipped rather than
 failing the whole request.
 
+## Tests
+
+```bash
+pip install pytest
+pytest
+```
+
+The tests use a fake in-memory collection, so no MongoDB instance is needed.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
