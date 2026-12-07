@@ -57,8 +57,13 @@ def home():
 
     matrixArr = np.array([])
     for review in revids:
-        sent = sentiment_scores(review["text"])
-        matrixArr = np.append(matrixArr, [{"review": review["text"], "sentiment_object": sent}])
+        text = review.get("text")
+        # a document with no text (or a non-string value) used to blow up the
+        # whole request with a 500, so just leave that review out
+        if not isinstance(text, str):
+            continue
+        sent = sentiment_scores(text)
+        matrixArr = np.append(matrixArr, [{"review": text, "sentiment_object": sent}])
 
     return jsonify(matrixArr.tolist())
 

@@ -56,6 +56,9 @@ Example response:
 
 `GET /do` and requests missing `offer_id` return a `4xx` JSON error instead of a result.
 
+Reviews that have no `text` field, or whose `text` is not a string, are skipped rather than
+failing the whole request.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
